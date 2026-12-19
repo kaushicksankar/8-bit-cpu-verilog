@@ -1,0 +1,6 @@
+{
+  "DESIGN_NAME": "cpu_top",
+  "VERILOG_FILES": "dir::src/*.v",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 25
+}
