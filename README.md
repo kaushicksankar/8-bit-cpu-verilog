@@ -106,6 +106,23 @@ t=146  pc=5  A=0
 
 `A` counts down 3, 2, 1, 0 and the CPU halts with the PC frozen at 5. Each pass through the loop takes 4 clock cycles (`SUB`, `JZ`, `JMP`, plus one flushed cycle, see below).
 
+## Waveforms
+
+### Countdown program
+`A` counts down 3, 2, 1, 0 and the CPU halts with the PC frozen at 5.
+
+![Countdown program](docs/waveforms/01_countdown.png)
+
+### Jump and pipeline flush
+When a jump is taken, `pc_load` goes high for one cycle and the instruction fetched from the wrong address is replaced by `0000` (a no-op).
+
+![Jump and flush](docs/waveforms/02_jump_flush.png)
+
+### HALT
+When `HALT` reaches the instruction register, `pc_enable` drops to 0 and both the PC and IR stay frozen.
+
+![HALT](docs/waveforms/03_halt.png)
+
 ## How to run
 
 Requires [Icarus Verilog](https://steveicarus.github.io/iverilog/) and optionally [GTKWave](https://gtkwave.sourceforge.net/).
@@ -173,4 +190,4 @@ Verilog (Icarus Verilog), GTKWave / EPWave for waveforms, EDA Playground.
 
 ## Author
 
-Your name here · ECE student · [LinkedIn](#)
+Kaushick Sankar M · ECE student · [LinkedIn](https://www.linkedin.com/in/kaushick-sankar-357104395?utm_source=share_via&utm_content=profile&utm_medium=member_android)
