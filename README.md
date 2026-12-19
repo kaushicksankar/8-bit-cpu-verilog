@@ -38,6 +38,9 @@ Built as a self-learning project in my 3rd semester of ECE, working toward a car
                                             +--------------+
 ```
 
+![Block diagram](docs/block_diagram.jpg)
+
+
 **Datapath detail:** the accumulator feeds ALU input `a`; the IR's operand (padded to 8 bits) feeds ALU input `b`. A mux selects what the accumulator stores next: the operand (for `LDA`) or the ALU result (for `ADD` / `SUB`).
 
 ## Instruction set
