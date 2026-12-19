@@ -123,6 +123,26 @@ When `HALT` reaches the instruction register, `pc_enable` drops to 0 and both th
 
 ![HALT](docs/waveforms/03_halt.png)
 
+## Physical design (Sky130 + OpenLane 2)
+
+The CPU was taken from RTL to a GDSII layout with OpenLane 2 on the open SkyWater 130 nm PDK. DRC, LVS and antenna checks all passed. The run is reproducible from `config.json`.
+
+| Metric | Result |
+|---|---|
+| Clock target | 25 ns (40 MHz) |
+| Standard cells | 226 (including 44 tap cells) |
+| Flip-flops | 23 |
+| Cell area | 1,713 µm² |
+| Die size | 68 µm × 79 µm |
+| Utilization | 55.7% |
+| Worst setup slack | +17.9 ns (timing met) |
+| Total power | about 87 µW (tool estimate) |
+
+![Full layout](docs/05_layout_full.png)
+![Layout detail](docs/06_layout_zoom.png)
+
+To reproduce: `openlane config.json`
+
 ## How to run
 
 Requires [Icarus Verilog](https://steveicarus.github.io/iverilog/) and optionally [GTKWave](https://gtkwave.sourceforge.net/).
